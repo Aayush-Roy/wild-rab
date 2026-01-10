@@ -1,0 +1,104 @@
+### Admin Login
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{$dotenv ADMIN_EMAIL}}",
+  "password": "{{$dotenv ADMIN_PASSWORD}}"
+}
+
+### Create Product (Admin Only)
+# @name createProduct
+POST http://localhost:5000/api/products
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "name": "Handloom Cotton Kurta",
+  "category": "Ethnic",
+  "brand": "Desi Roots",
+  "description": "Pure handloom cotton kurta made in Jaipur, perfect for festive occasions.",
+  "variants": [
+    {
+      "color": { "name": "Red", "hex": "#ff0000" },
+      "images": ["red_kurta_front.jpg", "red_kurta_back.jpg"],
+      "sizes": [
+        { "size": "M", "price": 1999, "stock": 10, "sku": "DR-RED-M-001" },
+        { "size": "L", "price": 1999, "stock": 5, "sku": "DR-RED-L-001" },
+        { "size": "XL", "price": 2099, "stock": 2, "sku": "DR-RED-XL-001" }
+      ]
+    },
+    {
+      "color": { "name": "Blue", "hex": "#0000ff" },
+      "images": ["blue_kurta_front.jpg", "blue_kurta_back.jpg"],
+      "sizes": [
+        { "size": "S", "price": 1899, "stock": 8, "sku": "DR-BLUE-S-001" },
+        { "size": "M", "price": 1899, "stock": 12, "sku": "DR-BLUE-M-001" },
+        { "size": "L", "price": 1899, "stock": 0, "sku": "DR-BLUE-L-001" }
+      ]
+    }
+  ],
+  "sizeChart": {
+    "S": { "chest": 38, "length": 27 },
+    "M": { "chest": 40, "length": 28 },
+    "L": { "chest": 42, "length": 29 },
+    "XL": { "chest": 44, "length": 30 }
+  },
+  "isActive": true
+}
+
+### Get All Products (Public)
+GET http://localhost:5000/api/products
+
+### Get All Products with Pagination (Public)
+GET http://localhost:5000/api/products?pageNumber=1&pageSize=2
+
+### Get All Products by Category (Public)
+GET http://localhost:5000/api/products?category=Ethnic
+
+### Get All Products by Color (Public)
+GET http://localhost:5000/api/products?color=Red
+
+### Get All Products by Size (Public) - only shows sizes with stock > 0
+GET http://localhost:5000/api/products?size=M
+
+### Get All Products with Search (Public)
+GET http://localhost:5000/api/products?search=kurta
+
+### Get Single Product by ID (Public)
+# @get productId as {{productId}}
+GET http://localhost:5000/api/products/{{productId}}
+
+### Update Product (Admin Only)
+PUT http://localhost:5000/api/products/{{productId}}
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "description": "Updated description: Pure handloom cotton kurta made in Jaipur, now with improved fabric.",
+  "isActive": false,
+  "variants": [
+    {
+      "color": { "name": "Red", "hex": "#ff0000" },
+      "images": ["red_kurta_front.jpg", "red_kurta_back.jpg"],
+      "sizes": [
+        { "size": "M", "price": 2099, "stock": 8, "sku": "DR-RED-M-001" },
+        { "size": "L", "price": 2099, "stock": 7, "sku": "DR-RED-L-001" },
+        { "size": "XL", "price": 2199, "stock": 3, "sku": "DR-RED-XL-001" }
+      ]
+    },
+    {
+      "color": { "name": "Blue", "hex": "#0000ff" },
+      "images": ["blue_kurta_front.jpg", "blue_kurta_back.jpg"],
+      "sizes": [
+        { "size": "S", "price": 1999, "stock": 10, "sku": "DR-BLUE-S-001" },
+        { "size": "M", "price": 1999, "stock": 15, "sku": "DR-BLUE-M-001" },
+        { "size": "L", "price": 1999, "stock": 1, "sku": "DR-BLUE-L-001" }
+      ]
+    }
+  ]
+}
+
+### Delete Product (Admin Only)
+DELETE http://localhost:5000/api/products/{{productId}}
+Authorization: Bearer {{admin_token}}
