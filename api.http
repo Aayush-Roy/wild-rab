@@ -11,41 +11,52 @@ Content-Type: application/json
 # @name createProduct
 POST http://localhost:5000/api/products
 Content-Type: application/json
-Authorization: Bearer {{admin_token}}
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NjFlNDM1NjZlMGZkMWY3NTc3YzVlOSIsImlhdCI6MTc2ODA0OTExNCwiZXhwIjoxNzY4MDUyNzE0fQ.XzaolCVRK_mA32SgkAIGttZgytzvNxyXaHyrYPDkUvY
 
 {
-  "name": "Handloom Cotton Kurta",
-  "category": "Ethnic",
-  "brand": "Desi Roots",
-  "description": "Pure handloom cotton kurta made in Jaipur, perfect for festive occasions.",
+  "name": "Banarasi Silk Saree",
+  "category": "Women",
+  "brand": "Kashi Weaves",
+  "description": "Authentic Banarasi silk saree with rich zari weaving and traditional motifs.",
   "variants": [
     {
-      "color": { "name": "Red", "hex": "#ff0000" },
-      "images": ["red_kurta_front.jpg", "red_kurta_back.jpg"],
+      "color": { "name": "Royal Maroon", "hex": "#7f1d1d" },
+      "images": ["https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRsuA-Vlm_dBrRigJeNF5oHSK-5IRlsMU5_pAtSDOy9wKFtAzKVAlFNpg-yTpNLaa5Y9mtLpZ-S-KympNIbBNTLTbhyp5NN"],
       "sizes": [
-        { "size": "M", "price": 1999, "stock": 10, "sku": "DR-RED-M-001" },
-        { "size": "L", "price": 1999, "stock": 5, "sku": "DR-RED-L-001" },
-        { "size": "XL", "price": 2099, "stock": 2, "sku": "DR-RED-XL-001" }
-      ]
-    },
-    {
-      "color": { "name": "Blue", "hex": "#0000ff" },
-      "images": ["blue_kurta_front.jpg", "blue_kurta_back.jpg"],
-      "sizes": [
-        { "size": "S", "price": 1899, "stock": 8, "sku": "DR-BLUE-S-001" },
-        { "size": "M", "price": 1899, "stock": 12, "sku": "DR-BLUE-M-001" },
-        { "size": "L", "price": 1899, "stock": 0, "sku": "DR-BLUE-L-001" }
+        { "size": "Free", "price": 8999, "stock": 4, "sku": "KW-MAR-FREE-002" }
       ]
     }
   ],
-  "sizeChart": {
-    "S": { "chest": 38, "length": 27 },
-    "M": { "chest": 40, "length": 28 },
-    "L": { "chest": 42, "length": 29 },
-    "XL": { "chest": 44, "length": 30 }
-  },
   "isActive": true
 }
+
+
+
+
+  # {
+  #   "name": "Men Linen Shirt",
+  #   "category": "Men",
+  #   "brand": "Urban Loom",
+  #   "description": "Breathable linen shirt for summer wear.",
+  #   "variants": [
+  #     {
+  #       "color": { "name": "White", "hex": "#ffffff" },
+  #       "images": ["white_shirt.jpg"],
+  #       "sizes": [
+  #         { "size": "M", "price": 1599, "stock": 15, "sku": "UL-WHT-M-001" },
+  #         { "size": "L", "price": 1599, "stock": 10, "sku": "UL-WHT-L-001" },
+  #         { "size": "XL", "price": 1699, "stock": 5, "sku": "UL-WHT-XL-001" }
+  #       ]
+  #     }
+  #   ],
+  #   "sizeChart": {
+  #     "M": { "chest": 40, "length": 29 },
+  #     "L": { "chest": 42, "length": 30 },
+  #     "XL": { "chest": 44, "length": 31 }
+  #   },
+  #   "isActive": true
+  # },
+
 
 ### Get All Products (Public)
 GET http://localhost:5000/api/products

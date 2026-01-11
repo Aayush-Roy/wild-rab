@@ -4,7 +4,7 @@ const SizeSchema = new mongoose.Schema({
   size: {
     type: String,
     required: true,
-    enum: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    enum: ['XS', 'S', 'M', 'L', 'XL', 'XXL','Free'],
   },
   price: {
     type: Number,
